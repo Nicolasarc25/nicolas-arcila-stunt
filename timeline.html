@@ -6,6 +6,14 @@
 <title>Trayectoria · Nicolas Arcila</title>
 <meta name="description" content="Timeline pública de proyectos y créditos de Nicolas Arcila, stunt performer.">
 <meta name="theme-color" content="#0d0c0b">
+<link rel="canonical" href="https://nicolasarc25.github.io/nicolas-arcila-stunt/timeline.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Nicolas Arcila · Trayectoria / Career">
+<meta property="og:description" content="Todos los proyectos de Nicolas Arcila, stunt performer. Full list of credits.">
+<meta property="og:url" content="https://nicolasarc25.github.io/nicolas-arcila-stunt/timeline.html">
+<meta property="og:image" content="https://nicolasarc25.github.io/nicolas-arcila-stunt/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -740,7 +748,7 @@
 <main id="top">
   <header class="archive-hero">
     <div>
-      <p class="eyebrow" data-i18n="hero_kicker">Archivo de acción · 2015—2023</p>
+      <p class="eyebrow" id="hero-kicker">Trayectoria</p>
       <h1 class="display" data-i18n-html="hero_title">Proyectos<br><span>en movimiento</span></h1>
       <p class="hero-lede" data-i18n="hero_lede">Una trayectoria construida entre cine y televisión, de la ejecución física a la coordinación de stunts.</p>
       <div class="hero-actions">
@@ -752,16 +760,14 @@
     <aside class="hero-ledger" aria-label="Resumen de trayectoria" data-i18n-aria="ledger_label">
       <div class="ledger-label">
         <span data-i18n="ledger">Registro profesional</span>
-        <span data-i18n="reviewed">Revisado · Jul 2026</span>
-      </div>
+              </div>
       <div class="stats-grid">
         <div class="stat"><strong id="stat-projects">16</strong><span data-i18n="stat_projects">proyectos seleccionados</span></div>
-        <div class="stat"><strong id="stat-credits">13</strong><span data-i18n="stat_credits">créditos públicos</span></div>
+        <div class="stat"><strong id="stat-years">10</strong><span data-i18n="stat_years">años en el oficio</span></div>
         <div class="stat"><strong id="stat-episodes">46</strong><span data-i18n="stat_episodes">episodios acreditados</span></div>
         <div class="stat"><strong id="stat-coordination">02</strong><span data-i18n="stat_coordination">roles de coordinación</span></div>
       </div>
-      <p class="ledger-note" data-i18n="ledger_note">Los proyectos se distinguen entre crédito individual verificable y mención conservada del portafolio profesional.</p>
-    </aside>
+          </aside>
   </header>
 
   <section class="career-section" id="career" aria-labelledby="career-title">
@@ -770,7 +776,7 @@
         <p class="section-kicker" data-i18n="career_kicker">Trayectoria por proyecto</p>
         <h2 class="display" id="career-title" data-i18n="career_title">Créditos en el tiempo</h2>
       </div>
-      <p data-i18n="career_intro">Cada entrada identifica el año, el formato, el rol público y la fuente disponible. Las secuencias concretas solo se describen cuando existe evidencia pública.</p>
+      <p data-i18n="career_intro">Año, formato y rol de cada proyecto. Filtra por cine, series o coordinación.</p>
     </div>
 
     <div class="timeline-controls" aria-label="Filtros de la trayectoria" data-i18n-aria="filters_label">
@@ -791,17 +797,6 @@
     </div>
   </section>
 
-  <section class="methodology" aria-labelledby="method-title">
-    <div>
-      <p class="section-kicker" data-i18n="method_kicker">Cómo leer el archivo</p>
-      <h2 class="display" id="method-title" data-i18n="method_title">Crédito, no leyenda</h2>
-    </div>
-    <div class="methodology-copy">
-      <p data-i18n-html="method_credit"><strong>Crédito público</strong> indica una entrada individual visible en la filmografía o en los créditos públicos del proyecto.</p>
-      <p data-i18n-html="method_portfolio"><strong>Portafolio / bio</strong> conserva proyectos presentes en la página original y en la biografía profesional pública cuando la consulta no muestra un registro individual desglosado.</p>
-      <p><span data-i18n="method_source">Fuente principal:</span> <a href="https://www.imdb.com/name/nm13020055/" target="_blank" rel="noreferrer">IMDb · Nicolas Arcila ↗</a>. <span data-i18n="method_date">Última comprobación: julio de 2026.</span></p>
-    </div>
-  </section>
 
   <section class="contact-section" id="contact">
     <div class="contact-panel">
@@ -810,6 +805,7 @@
       <p data-i18n="contact_copy">Disponible para cine, series y publicidad. Base en Barcelona, disponible internacionalmente.</p>
       <div class="hero-actions">
         <a class="btn primary" href="mailto:Nico251001@outlook.com">Nico251001@outlook.com</a>
+        <a class="btn" id="cv-link" href="assets/nicolas-arcila-cv-es.pdf" target="_blank" rel="noopener" data-i18n="cv">Descargar CV</a>
         <a class="btn" href="https://www.instagram.com/nicolasarc25/" target="_blank" rel="noreferrer">Instagram ↗</a>
       </div>
     </div>
@@ -818,175 +814,33 @@
 
 <footer>© <span id="year"></span> Nicolas Arcila · Stunt Performer</footer>
 
+<script src="assets/profile.js"></script>
 <script>
   const PROFILE_URL = "https://www.imdb.com/name/nm13020055/";
 
-  const projects = [
-    {
-      id: "narcos", yearStart: 2015, yearEnd: 2017, type: "series", evidence: "credit",
-      title: "Narcos", platform: "Netflix", episodes: 21, coordination: false,
-      roleEs: "Stunts · Performer & Utility Stunts",
-      roleEn: "Stunts · Performer & Utility Stunts",
-      descEs: "Crédito individual en 21 episodios dentro del departamento de stunts.",
-      descEn: "Individual credit across 21 episodes within the stunt department.",
-      source: "https://www.imdb.com/title/tt2707408/fullcredits/"
-    },
-    {
-      id: "malcriados", yearStart: 2016, yearEnd: 2016, type: "film", evidence: "credit",
-      title: "Malcriados", platform: "Largometraje colombiano", episodes: 0, coordination: false,
-      roleEs: "Stunt Performer · Performer & Utility Stunts",
-      roleEn: "Stunt Performer · Performer & Utility Stunts",
-      descEs: "Crédito individual de performance y utility stunts.",
-      descEn: "Individual performance and utility stunts credit.",
-      source: "https://www.imdb.com/title/tt5058148/fullcredits/"
-    },
-    {
-      id: "loving-pablo", yearStart: 2017, yearEnd: 2017, type: "film", evidence: "credit",
-      title: "Loving Pablo", platform: "Largometraje internacional", episodes: 0, coordination: false,
-      roleEs: "Stunt Performer · Performer & Utility Stunts",
-      roleEn: "Stunt Performer · Performer & Utility Stunts",
-      descEs: "Crédito individual como performer y utility stunts.",
-      descEn: "Individual performer and utility stunts credit.",
-      source: "https://www.imdb.com/title/tt4682788/fullcredits/"
-    },
-    {
-      id: "doble", yearStart: 2017, yearEnd: 2017, type: "film", evidence: "credit",
-      title: "Doble", platform: "Largometraje colombiano", episodes: 0, coordination: false,
-      roleEs: "Stunt Performer · Performer & Utility Stunts",
-      roleEn: "Stunt Performer · Performer & Utility Stunts",
-      descEs: "Crédito individual dentro del equipo de stunts.",
-      descEn: "Individual credit within the stunt team.",
-      source: "https://www.imdb.com/title/tt6324302/fullcredits/"
-    },
-    {
-      id: "el-chapo", yearStart: 2017, yearEnd: 2018, type: "series", evidence: "portfolio",
-      title: "El Chapo", platform: "Netflix · Univisión · T1—T3", episodes: 0, coordination: false,
-      roleEs: "Trabajo de stunts · T1—T3",
-      roleEn: "Stunt work · Seasons 1—3",
-      descEs: "Proyecto conservado del portafolio original y citado en la biografía profesional pública.",
-      descEn: "Project preserved from the original portfolio and cited in the public professional biography.",
-      source: PROFILE_URL
-    },
-    {
-      id: "mile-22", yearStart: 2018, yearEnd: 2018, type: "film", evidence: "credit",
-      title: "Mile 22", platform: "STX Entertainment", episodes: 0, coordination: false,
-      roleEs: "Stunts · Equipo colombiano",
-      roleEn: "Stunts · Colombian Crew",
-      descEs: "Crédito individual como integrante del equipo colombiano de stunts.",
-      descEn: "Individual credit as part of the Colombian stunt crew.",
-      source: "https://www.imdb.com/title/tt4560436/fullcredits/"
-    },
-    {
-      id: "los-fierros", yearStart: 2018, yearEnd: 2018, type: "film", evidence: "credit",
-      title: "Los Fierros", platform: "Largometraje colombiano", episodes: 0, coordination: true,
-      roleEs: "Asistente de coordinación · Performer & Utility Stunts",
-      roleEn: "Assistant Stunt Coordinator · Performer & Utility Stunts",
-      descEs: "Crédito público que combina asistencia de coordinación y performance.",
-      descEn: "Public credit combining assistant coordination and performance work.",
-      source: "https://www.imdb.com/title/tt9853632/fullcredits/"
-    },
-    {
-      id: "distrito-salvaje", yearStart: 2018, yearEnd: 2019, type: "series", evidence: "portfolio",
-      title: "Distrito Salvaje", platform: "Netflix · T1—T2", episodes: 0, coordination: false,
-      roleEs: "Trabajo de stunts · T1—T2",
-      roleEn: "Stunt work · Seasons 1—2",
-      descEs: "Proyecto conservado del portafolio original y citado en la biografía profesional pública.",
-      descEn: "Project preserved from the original portfolio and cited in the public professional biography.",
-      source: PROFILE_URL
-    },
-    {
-      id: "triple-frontier", yearStart: 2019, yearEnd: 2019, type: "film", evidence: "credit",
-      title: "Triple Frontier", platform: "Netflix", episodes: 0, coordination: false,
-      roleEs: "Performer & Utility Stunts",
-      roleEn: "Performer & Utility Stunts",
-      descEs: "Crédito individual dentro del departamento internacional de stunts.",
-      descEn: "Individual credit within the international stunt department.",
-      source: "https://www.imdb.com/title/tt1488606/fullcredits/"
-    },
-    {
-      id: "gemini-man", yearStart: 2019, yearEnd: 2019, type: "film", evidence: "credit",
-      title: "Gemini Man", platform: "Paramount Pictures", episodes: 0, coordination: false,
-      roleEs: "Stunts · Sin acreditar en pantalla",
-      roleEn: "Stunts · Uncredited",
-      descEs: "Entrada presente en la filmografía pública; el crédito figura como no acreditado en pantalla.",
-      descEn: "Entry listed in the public filmography; the credit is marked as uncredited on screen.",
-      source: "https://www.imdb.com/title/tt1025100/fullcredits/"
-    },
-    {
-      id: "al-son", yearStart: 2019, yearEnd: 2019, type: "film", evidence: "credit",
-      title: "Al son que me toquen bailo", platform: "Largometraje colombiano", episodes: 0, coordination: true,
-      roleEs: "Stunt Coordinator",
-      roleEn: "Stunt Coordinator",
-      descEs: "Crédito público como coordinador de stunts de la producción.",
-      descEn: "Public credit as the production's stunt coordinator.",
-      source: "https://www.imdb.com/title/tt12043600/fullcredits/"
-    },
-    {
-      id: "jack-ryan", yearStart: 2019, yearEnd: 2019, type: "series", evidence: "portfolio",
-      title: "Jack Ryan", platform: "Prime Video · T2", episodes: 0, coordination: false,
-      roleEs: "Trabajo de stunts · T2",
-      roleEn: "Stunt work · Season 2",
-      descEs: "Proyecto conservado del portafolio original y citado en la biografía profesional pública.",
-      descEn: "Project preserved from the original portfolio and cited in the public professional biography.",
-      source: PROFILE_URL
-    },
-    {
-      id: "el-olvido", yearStart: 2020, yearEnd: 2020, type: "film", evidence: "credit",
-      title: "El olvido que seremos", platform: "Memories of My Father", episodes: 0, coordination: false,
-      roleEs: "Performer & Utility Stunts",
-      roleEn: "Performer & Utility Stunts",
-      descEs: "Crédito individual dentro del equipo de stunts del largometraje.",
-      descEn: "Individual credit within the feature film's stunt team.",
-      source: "https://www.imdb.com/title/tt11385336/fullcredits/"
-    },
-    {
-      id: "echo-3", yearStart: 2022, yearEnd: 2023, type: "series", evidence: "credit",
-      title: "Echo 3", platform: "Apple TV+", episodes: 10, coordination: false,
-      roleEs: "Performer & Utility Stunts",
-      roleEn: "Performer & Utility Stunts",
-      descEs: "Crédito individual en los 10 episodios de la miniserie.",
-      descEn: "Individual credit across all 10 episodes of the limited series.",
-      source: "https://www.imdb.com/title/tt12762512/fullcredits/"
-    },
-    {
-      id: "reina-del-sur", yearStart: 2022, yearEnd: 2023, type: "series", evidence: "credit",
-      title: "La Reina del Sur", platform: "Telemundo", episodes: 15, coordination: false,
-      roleEs: "Performer & Utility Stunts",
-      roleEn: "Performer & Utility Stunts",
-      descEs: "Crédito individual en 15 episodios entre 2022 y 2023.",
-      descEn: "Individual credit across 15 episodes between 2022 and 2023.",
-      source: "https://www.imdb.com/title/tt1704637/fullcredits/"
-    },
-    {
-      id: "sound-of-freedom", yearStart: 2023, yearEnd: 2023, type: "film", evidence: "credit",
-      title: "Sound of Freedom", platform: "Angel Studios", episodes: 0, coordination: false,
-      roleEs: "Stunts",
-      roleEn: "Stunts",
-      descEs: "Crédito público dentro del departamento de stunts del largometraje.",
-      descEn: "Public credit within the feature film's stunt department.",
-      source: "https://www.imdb.com/title/tt7599146/fullcredits/"
-    }
-  ];
+  const projects = window.PROFILE.credits.map(function(c) {
+    return Object.assign({ coordination: false, episodes: 0 }, c);
+  });
+  const firstYear = Math.min.apply(null, projects.map(function(p) { return p.yearStart; }));
 
   const translations = {
     es: {
       skip: "Saltar a la trayectoria",
       back: "Portafolio",
       public_profile: "Perfil público ↗",
-      hero_kicker: "Archivo de acción · 2015—2023",
-      hero_title: "Proyectos<br><span>en movimiento</span>",
+            hero_title: "Proyectos<br><span>en movimiento</span>",
       hero_lede: "Una trayectoria construida entre cine y televisión, de la ejecución física a la coordinación de stunts.",
       explore: "Explorar trayectoria ↓",
       ledger: "Registro profesional",
-      reviewed: "Revisado · Jul 2026",
+      cv: "Descargar CV", kicker: "Trayectoria · desde {y}",
       stat_projects: "proyectos seleccionados",
-      stat_credits: "créditos públicos",
+      stat_years: "años en el oficio",
       stat_episodes: "episodios acreditados",
       stat_coordination: "roles de coordinación",
       ledger_note: "Los proyectos se distinguen entre crédito individual verificable y mención conservada del portafolio profesional.",
       career_kicker: "Trayectoria por proyecto",
       career_title: "Créditos en el tiempo",
-      career_intro: "Cada entrada identifica el año, el formato, el rol público y la fuente disponible. Las secuencias concretas solo se describen cuando existe evidencia pública.",
+      career_intro: "Año, formato y rol de cada proyecto. Filtra por cine, series o coordinación.",
       filter_all: "Todos",
       filter_film: "Cine",
       filter_series: "Series",
@@ -999,8 +853,8 @@
       evidence_credit: "Crédito público",
       evidence_portfolio: "Portafolio / bio",
       episodes: "episodios",
-      source: "Ver fuente ↗",
-      no_episodes: "Crédito de producción",
+      source: "Ver en IMDb ↗",
+      no_episodes: "",
       method_kicker: "Cómo leer el archivo",
       method_title: "Crédito, no leyenda",
       method_credit: "<strong>Crédito público</strong> indica una entrada individual visible en una base profesional o en los créditos publicados del proyecto; no supone una inspección directa del máster.",
@@ -1019,20 +873,19 @@
       skip: "Skip to career timeline",
       back: "Portfolio",
       public_profile: "Public profile ↗",
-      hero_kicker: "Action archive · 2015—2023",
-      hero_title: "Projects<br><span>in motion</span>",
+            hero_title: "Projects<br><span>in motion</span>",
       hero_lede: "A career built across film and television, from physical performance to stunt coordination.",
       explore: "Explore career ↓",
       ledger: "Professional record",
-      reviewed: "Reviewed · Jul 2026",
+      cv: "Download CV", kicker: "Career · since {y}",
       stat_projects: "selected projects",
-      stat_credits: "public credits",
+      stat_years: "years in the trade",
       stat_episodes: "credited episodes",
       stat_coordination: "coordination roles",
       ledger_note: "Projects are distinguished between verifiable individual credits and preserved professional portfolio mentions.",
       career_kicker: "Project by project",
       career_title: "Credits through time",
-      career_intro: "Each entry identifies the year, format, public role and available source. Specific sequences are only described when public evidence exists.",
+      career_intro: "Year, format and role for every project. Filter by film, series or coordination.",
       filter_all: "All",
       filter_film: "Film",
       filter_series: "Series",
@@ -1045,8 +898,8 @@
       evidence_credit: "Public credit",
       evidence_portfolio: "Portfolio / bio",
       episodes: "episodes",
-      source: "View source ↗",
-      no_episodes: "Production credit",
+      source: "View on IMDb ↗",
+      no_episodes: "",
       method_kicker: "How to read the archive",
       method_title: "Credit, not legend",
       method_credit: "<strong>Public credit</strong> means an individual entry visible in a professional database or in the project's published credits; it does not imply direct inspection of the final master.",
@@ -1064,9 +917,9 @@
   };
 
   const state = {
-    lang: new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "es",
+    lang: window.pickLang(),
     filter: "all",
-    sort: "asc"
+    sort: "desc"
   };
 
   const timelineList = document.getElementById("timeline-list");
@@ -1112,23 +965,22 @@
     const t = translations[state.lang];
     const isLeft = index % 2 === 0;
     const typeLabel = project.type === "film" ? t.type_film : t.type_series;
-    const evidenceLabel = project.evidence === "credit" ? t.evidence_credit : t.evidence_portfolio;
     const role = state.lang === "es" ? project.roleEs : project.roleEn;
+    const platform = state.lang === "es" ? project.platformEs : project.platformEn;
     const desc = state.lang === "es" ? project.descEs : project.descEn;
     const episodeText = project.episodes
       ? project.episodes + " " + t.episodes
       : t.no_episodes;
-    const cardClass = project.evidence === "portfolio" ? "project-card is-portfolio" : "project-card";
+    const cardClass = "project-card";
 
     return "<li class=\"timeline-item " + (isLeft ? "is-left" : "is-right") + "\" id=\"" + escapeHtml(project.id) + "\">" +
       "<article class=\"" + cardClass + "\">" +
         "<span class=\"card-index\" aria-hidden=\"true\">" + String(index + 1).padStart(2, "0") + "</span>" +
         "<div class=\"card-topline\">" +
           "<span class=\"type-badge\">" + escapeHtml(typeLabel) + "</span>" +
-          "<span class=\"evidence-badge\">" + escapeHtml(evidenceLabel) + "</span>" +
         "</div>" +
         "<h3>" + escapeHtml(project.title) + "</h3>" +
-        "<p class=\"project-meta\">" + escapeHtml(project.platform) + "</p>" +
+        "<p class=\"project-meta\">" + escapeHtml(platform) + "</p>" +
         "<p class=\"project-role\">" + escapeHtml(role) + "</p>" +
         "<p class=\"project-desc\">" + escapeHtml(desc) + "</p>" +
         "<div class=\"card-footer\">" +
@@ -1171,7 +1023,9 @@
     });
     langToggle.innerHTML = state.lang === "es" ? "ES · <b>EN</b>" : "<b>ES</b> · EN";
     langToggle.setAttribute("aria-label", state.lang === "es" ? "Cambiar a inglés" : "Switch to Spanish");
-    backLink.href = state.lang === "en" ? "index.html?lang=en" : "index.html";
+    backLink.href = "index.html?lang=" + state.lang;
+    document.getElementById("cv-link").href = window.PROFILE.contact.cv[state.lang];
+    document.getElementById("hero-kicker").textContent = t.kicker.replace("{y}", firstYear);
     renderTimeline();
   }
 
@@ -1220,10 +1074,7 @@
 
   langToggle.addEventListener("click", function() {
     state.lang = state.lang === "es" ? "en" : "es";
-    const url = new URL(window.location.href);
-    if (state.lang === "en") url.searchParams.set("lang", "en");
-    else url.searchParams.delete("lang");
-    window.history.replaceState({}, "", url);
+    window.saveLang(state.lang);
     applyLanguage();
   });
 
@@ -1243,7 +1094,7 @@
   window.addEventListener("resize", updateTimelineProgress);
   document.getElementById("year").textContent = new Date().getFullYear();
   document.getElementById("stat-projects").textContent = String(projects.length).padStart(2, "0");
-  document.getElementById("stat-credits").textContent = String(projects.filter(function(project) { return project.evidence === "credit"; }).length).padStart(2, "0");
+  document.getElementById("stat-years").textContent = String(new Date().getFullYear() - firstYear);
   document.getElementById("stat-episodes").textContent = String(projects.reduce(function(total, project) { return total + project.episodes; }, 0));
   document.getElementById("stat-coordination").textContent = String(projects.filter(function(project) { return project.coordination; }).length).padStart(2, "0");
   applyLanguage();

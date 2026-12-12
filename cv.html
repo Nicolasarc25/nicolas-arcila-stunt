@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV · Nicolas Arcila · Stunt Performer</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Barlow", Arial, sans-serif; color: #1a1714; background: #ddd; font-size: 10pt; line-height: 1.3; }
+  .page { width: 210mm; height: 297mm; margin: 0 auto; background: #fff; padding: 12mm 13mm 10mm; display: grid; grid-template-columns: 58mm 1fr; gap: 9mm; overflow: hidden; }
+  .display { font-family: "Bebas Neue", Arial Narrow, sans-serif; letter-spacing: .03em; font-weight: 400; }
+  aside img { width: 100%; border-radius: 3mm; aspect-ratio: 4/5; object-fit: cover; object-position: top; }
+  aside img + img { margin-top: 3mm; aspect-ratio: 1; }
+  h1 { font-size: 40pt; line-height: .9; text-transform: uppercase; }
+  h1 span { color: #c8701f; }
+  .role { font-weight: 600; font-size: 12pt; margin-top: 2mm; }
+  .base { color: #6b635a; margin-top: 1mm; }
+  h2 { font-size: 15pt; text-transform: uppercase; color: #c8701f; border-bottom: 1.5px solid #e9e3dc; padding-bottom: 1mm; margin: 5mm 0 2mm; }
+  aside h2:first-of-type { margin-top: 5mm; }
+  dl.stats { display: grid; grid-template-columns: auto 1fr; gap: 1mm 3mm; }
+  dl.stats dt { color: #6b635a; }
+  dl.stats dd { font-weight: 600; }
+  .contact p { margin-bottom: 1.4mm; word-break: break-all; }
+  .contact b { display: block; color: #6b635a; font-weight: 500; font-size: 9pt; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 1mm 0; border-bottom: 1px solid #f0ebe5; vertical-align: top; }
+  td.y { width: 17mm; color: #c8701f; font-weight: 700; }
+  td.t { font-weight: 700; }
+  td.t small { display: block; font-weight: 400; color: #6b635a; font-size: 9pt; }
+  td.r { text-align: right; width: 52mm; font-size: 9.5pt; }
+  ul.skills { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 5mm; }
+  ul.skills li::before { content: "■ "; color: #c8701f; font-size: 7pt; vertical-align: 1px; }
+  .foot { margin-top: 4mm; color: #6b635a; font-size: 9pt; }
+  @media print { body { background: #fff; } .page { margin: 0; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <img src="assets/headshot1.jpg" alt="">
+    <img src="assets/hero-crop.jpg" alt="">
+    <h2 class="display" data-t="stats">Ficha</h2>
+    <dl class="stats" id="stats"></dl>
+    <h2 class="display" data-t="contact">Contacto</h2>
+    <div class="contact" id="contact"></div>
+  </aside>
+  <main>
+    <h1 class="display">Nicolas <span>Arcila</span></h1>
+    <p class="role" id="role"></p>
+    <p class="base" id="base"></p>
+    <h2 class="display" data-t="credits">Créditos</h2>
+    <table id="credits"></table>
+    <h2 class="display" data-t="skills">Habilidades</h2>
+    <ul class="skills" id="skills"></ul>
+    <p class="foot" id="foot"></p>
+  </main>
+</div>
+<script src="assets/profile.js"></script>
+<script>
+(function () {
+  var P = window.PROFILE, C = P.contact;
+  var lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "es";
+  var T = {
+    es: { stats: "Ficha", contact: "Contacto", credits: "Créditos", skills: "Habilidades", eps: "ep.", web: "Web y reel", base: "Base: ", travel: " · Disponible para viajar", more: "Lista completa: " },
+    en: { stats: "Stats", contact: "Contact", credits: "Credits", skills: "Skills", eps: "eps", web: "Website & reel", base: "Based in ", travel: " · Available to travel", more: "Full list: " }
+  }[lang];
+  var SITE = "nicolasarc25.github.io/nicolas-arcila-stunt";
+  function L(o, k) { return o[k + (lang === "es" ? "Es" : "En")] || ""; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = T[el.dataset.t]; });
+  document.getElementById("role").textContent = L(P, "role");
+  document.getElementById("base").textContent = T.base + L(P, "base") + T.travel;
+  var stats = P.stats.filter(function (s) { return s.value || L(s, "value"); }).map(function (s) { return [s[lang], s.value || L(s, "value")]; })
+    .concat(P.measures.filter(function (m) { return m.value; }).map(function (m) { return [m[lang], m.value]; }));
+  document.getElementById("stats").innerHTML = stats.map(function (s) { return "<dt>" + esc(s[0]) + "</dt><dd>" + esc(s[1]) + "</dd>"; }).join("");
+  var ct = [["Email", C.email]];
+  if (C.whatsapp) ct.push(["WhatsApp", "+" + C.whatsapp]);
+  ct.push(["IMDb", C.imdb.replace("https://www.", "")], ["Instagram", "@" + C.instagram.replace(/\/$/, "").split("/").pop()], [T.web, SITE]);
+  document.getElementById("contact").innerHTML = ct.map(function (c) { return "<p><b>" + esc(c[0]) + "</b>" + esc(c[1]) + "</p>"; }).join("");
+  var sorted = P.credits.slice().sort(function (a, b) { return b.yearEnd - a.yearEnd || b.yearStart - a.yearStart; });
+  document.getElementById("credits").innerHTML = sorted.map(function (c) {
+    var y = c.yearStart === c.yearEnd ? c.yearStart : c.yearStart + "–" + String(c.yearEnd).slice(-2);
+    return '<tr><td class="y">' + y + '</td><td class="t">' + esc(c.title) + "<small>" + esc(L(c, "platform")) + (c.coordinator ? " · Coord. " + esc(c.coordinator) : "") + '</small></td><td class="r">' + esc(L(c, "role")) + (c.episodes ? " · " + c.episodes + " " + T.eps : "") + "</td></tr>";
+  }).join("");
+  document.getElementById("skills").innerHTML = P.skills.map(function (s) { var lv = L(s, "level"); return "<li>" + esc(s[lang]) + (lv ? " · " + esc(lv) : "") + "</li>"; }).join("");
+  document.getElementById("foot").textContent = T.more + SITE + "/timeline.html";
+})();
+</script>
+</body>
+</html>
